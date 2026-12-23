@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Live Cube</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="cam"><video id="video" autoplay muted playsinline></video><canvas id="overlay"></canvas></div>
+<header>
+  <div id="brand">Live Cube <small>by Ron</small> <span id="dots"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+  <div id="say"></div>
+  <div id="sub"></div>
+</header>
+<div id="editor" hidden><div id="err"></div><div id="net"></div></div>
+<footer>
+  <canvas id="cube"></canvas>
+  <div id="info"></div>
+  <div id="buttons"></div>
+</footer>
+<script src="cube.js"></script>
+<script src="solver.js"></script>
+<script src="vision.js"></script>
+<script src="view3d.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
