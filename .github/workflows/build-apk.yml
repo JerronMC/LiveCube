@@ -21,7 +21,11 @@ jobs:
 
       # The repo is flat, so arrange the files the way Android expects
       - name: Arrange project
+        shell: bash
         run: |
+          mkdir -p build-log
+          exec > >(tee build-log/arrange.log) 2>&1
+          set -x
           mkdir -p out/app/src/main/java/com/ron/livecube out/app/src/main/assets out/app/src/main/res/drawable
           cp settings.gradle gradle.properties out/
           cp build.gradle out/app/
@@ -31,7 +35,8 @@ jobs:
           cp icon.xml out/app/src/main/res/drawable/
 
       - name: Build
-        run: gradle -p out :app:assembleDebug --no-daemon
+        shell: bash
+        run: gradle -p out :app:assembleDebug --no-daemon --stacktrace 2>&1 | tee build-log/build.log
 
       - name: Rename APK
         run: cp out/app/build/outputs/apk/debug/app-debug.apk LiveCube.apk
@@ -40,3 +45,12 @@ jobs:
         with:
           name: LiveCube-apk
           path: LiveCube.apk
+
+      # Only when something above failed: download "build-log" (it arrives as build-log.zip)
+      - name: Upload build log
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build-log/
+          if-no-files-found: warn
